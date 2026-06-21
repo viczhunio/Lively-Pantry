@@ -5,13 +5,23 @@ const NavBar = ({activePage, setActivePage }) => {
         className={`nav-item ${activePage === 'home' ? 'active' : ''}`}
         onClick={() => setActivePage('home')}
         >
+            🏠
             <span>Home</span>
         </button>
+
         <button
-        className={`nav-item ${activePage === 'search' ? 'active' : ''}`}
-        onClick={() => setActivePage('search')}
+        className={`nav-item ${activePage === 'explore' ? 'active' : ''}`}
+        onClick={() => setActivePage('explore')}
         >
-            <span>Search</span>
+            🍽️
+            <span>Explore</span>
+        </button>
+
+        <button className={`nav-item ${activePage === 'cookbook' ? 'active' : ''}`}
+        onClick={() => setActivePage('cookbook')}
+        >
+            📖
+            <span>Cookbook</span>
         </button>
         </nav>
     )
