@@ -21,8 +21,17 @@ const RecipeCard = ({recipeName, instructions, image, idMeal}) => {
 
     const toggleSave = (e) => {
         e.stopPropagation()
-        setIsSaved(!isSaved)
-    }
+        console.log("save clicked!", idMeal)
+        const url = 'http://localhost:5000/api/cookbook'
+        fetch (url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json'}, 
+            body: JSON.stringify({ recipeId: idMeal, recipeName: recipeName, image: image })
+        })
+        .then((response) => response.json())
+        .then((data) => 
+        setIsSaved(true)
+    )}
     return (
         <div className ={`recipe-card ${isFlipped ? 'flipped' : ''}`} onClick={toggleFlip}>
         <div className = "card-inner">
