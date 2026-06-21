@@ -21,10 +21,19 @@ const App = () => {
   const [results, setResults] = useState([]); 
 
   const handleSearch = () => {
-    const filtered = fakeRecipes.filter((recipe) => 
-      recipe.recipeName.toLowerCase().includes(query.toLowerCase())
-    ); 
-    setResults(filtered)
+    console.log("button clicked!")
+    const url = `https://www.themealdb.com/api/json/v1/1/filter.php?i=${query}`
+    
+    fetch(url) 
+      .then((response) => response.json())
+      .then((data) => {
+        const transformed = data.meals.map((meals) => ({
+          recipeName: meals.strMeal,
+          image: meals.strMealThumb, 
+          idMeal: meals.idMeal
+        }))
+        setResults(transformed)
+      })
 }
       
   return (

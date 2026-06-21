@@ -11,6 +11,7 @@ const SearchResults = ({results}) => {
             recipeName = {recipe.recipeName}
             instructions = {recipe.instructions}
             image= {recipe.image}
+            idMeal = {recipe.idMeal}
             />
             ))}
             

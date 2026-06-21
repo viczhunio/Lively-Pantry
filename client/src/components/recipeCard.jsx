@@ -1,11 +1,22 @@
 import { useState } from 'react'
 
-const RecipeCard = ({recipeName, instructions, image}) => {
+const RecipeCard = ({recipeName, instructions, image, idMeal}) => {
     const [isFlipped, setIsFlipped] = useState(false)
     const [isSaved, setIsSaved] = useState(false); 
+    const [cardInstructions, setCardInstructions] = useState(''); 
 
     const toggleFlip = () => {
         setIsFlipped(!isFlipped)
+
+        if (!isFlipped) {
+            const url = `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${idMeal}`
+            fetch (url) 
+            .then((response) => response.json())
+            .then((data) => {
+                const fetchedInstructions = data.meals[0].strInstructions; 
+                setCardInstructions(fetchedInstructions)
+            })
+        }
     }
 
     const toggleSave = (e) => {
@@ -22,7 +33,7 @@ const RecipeCard = ({recipeName, instructions, image}) => {
         </div>
         <div className="card-back">
             <h3>Instructions</h3>
-            <p>{instructions}</p>
+            <p>{cardInstructions}</p>
             <button className= {`save-btn ${isSaved ? 'saved' : ''}`} onClick ={toggleSave}>
                 {isSaved ? '❤️' : '🤍'} {isSaved ? 'Saved!' : 'Save to Cookbook'}
             </button>
